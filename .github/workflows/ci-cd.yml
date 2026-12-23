@@ -85,7 +85,7 @@ jobs:
         run: docker build -t activity-4b-agent:${{ github.sha }} .
 
       - name: Trivy image vulnerability scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: activity-4b-agent:${{ github.sha }}
           format: json
