@@ -1,0 +1,6 @@
+Activity 4B is a DevOps trainee assignment about deploying an agentic AI application with a secure CI/CD pipeline.
+The demo agent has two tools: a calculator for basic arithmetic and a local document lookup tool.
+The application exposes a FastAPI health endpoint at /health and a chat endpoint at /chat.
+The deployment target in this assignment is Google Cloud Run.
+Secrets should be stored in Google Secret Manager and injected into Cloud Run at runtime.
+The CI pipeline should run linting, tests, security scans, container scans, and post-deployment smoke checks.

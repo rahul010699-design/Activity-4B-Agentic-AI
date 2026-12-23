@@ -1,0 +1,1194 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a297a6-53db-754a-b1fa-2f9cea251247",
+  "CreatedAt": "2026-12-21T08:09:49.787350883Z",
+  "ArtifactID": "sha256:4fd0a247f115b45a42bd5d2b81f45e375701b608efc01d897201f15a98b653f7",
+  "ArtifactName": "activity-4b-agent:1.4",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 262005248,
+    "OS": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "ImageID": "sha256:383befe927d2f9dd58e71bc554d5906e3cf7d4eb566f34931b54b4c4ffc8a4f3",
+    "DiffIDs": [
+      "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+      "sha256:2843cbd8949ef67867cafd694bdd4f90f96652ffcbc2e020a6255bfee7b146d6",
+      "sha256:d3cee0c683357f9f95730aaca167d03dec44b2719c99070528c63e39e062d836",
+      "sha256:774fafcea2aff9e15cbe41621d52c665bcbb89e3e82608a1c2cfd3730a115db7",
+      "sha256:83c24415001696adfb00edd1a853a363f2755f6096a761d87e68501b3bd19160",
+      "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80",
+      "sha256:7b5a47e372960c19634b57326c996187518bfcd2fb250ae814ff6f5d27296feb",
+      "sha256:064a583cad1e40b45e13e696c9ba2dec38b9fb9e0e2e25fd541dc1d9d51f4d45",
+      "sha256:9dcf4529a592b14de876271facf8e640deab449ea05c8af912c6297224972a2a",
+      "sha256:eefe302bde3c97b13707439cc54335040a9787b019ca1f47c65aa1a2b4994a56",
+      "sha256:fc4eab025d75c374ac880dfa6712a34a5622d61476319434a6611b0e292f320e"
+    ],
+    "RepoTags": [
+      "activity-4b-agent:1.4"
+    ],
+    "RepoDigests": [
+      "activity-4b-agent@sha256:383befe927d2f9dd58e71bc554d5906e3cf7d4eb566f34931b54b4c4ffc8a4f3"
+    ],
+    "Reference": "activity-4b-agent:1.4",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-21T08:01:39.985226533Z",
+      "history": [
+        {
+          "created": "2026-12-18T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'",
+          "comment": "debuerreotype 0.18"
+        },
+        {
+          "created": "2026-12-19T02:55:29Z",
+          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:55:29Z",
+          "created_by": "ENV LANG=C.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:55:29Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:55:29Z",
+          "created_by": "ENV PYTHON_VERSION=3.14.11",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:55:29Z",
+          "created_by": "ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T03:02:12Z",
+          "created_by": "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tlibzstd-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tldconfig; \t\tapt-mark auto '.*' \u003e /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';' \t\t| awk '/=\u003e/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk 'sub(\":$\", \"\", $1) { print $1 }' \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T03:02:12Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T03:02:12Z",
+          "created_by": "CMD [\"python3\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T05:05:21Z",
+          "created_by": "ENV PYTHONDONTWRITEBYTECODE=1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T05:05:21Z",
+          "created_by": "ENV PYTHONUNBUFFERED=1",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T05:05:21Z",
+          "created_by": "ENV PATH=/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T05:05:21Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:26Z",
+          "created_by": "COPY /opt/venv /opt/venv # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:38Z",
+          "created_by": "RUN /bin/sh -c apt-get update \u0026\u0026     apt-get upgrade -y \u0026\u0026     rm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:38Z",
+          "created_by": "COPY app/ ./app/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "COPY docs/ ./docs/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "RUN /bin/sh -c rm -f /usr/local/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json     /opt/venv/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "RUN /bin/sh -c groupadd --system --gid 10001 appgroup \u0026\u0026     useradd --system --uid 10001 --gid 10001 --create-home appuser \u0026\u0026     chown -R appuser:appgroup /app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "EXPOSE [8080/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "HEALTHCHECK {Test:[CMD python -c import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)] Interval:30s Timeout:5s StartPeriod:10s StartInterval:0s Retries:3}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-21T08:01:39Z",
+          "created_by": "CMD [\"uvicorn\" \"app.main:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8080\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+          "sha256:2843cbd8949ef67867cafd694bdd4f90f96652ffcbc2e020a6255bfee7b146d6",
+          "sha256:d3cee0c683357f9f95730aaca167d03dec44b2719c99070528c63e39e062d836",
+          "sha256:774fafcea2aff9e15cbe41621d52c665bcbb89e3e82608a1c2cfd3730a115db7",
+          "sha256:83c24415001696adfb00edd1a853a363f2755f6096a761d87e68501b3bd19160",
+          "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80",
+          "sha256:7b5a47e372960c19634b57326c996187518bfcd2fb250ae814ff6f5d27296feb",
+          "sha256:064a583cad1e40b45e13e696c9ba2dec38b9fb9e0e2e25fd541dc1d9d51f4d45",
+          "sha256:9dcf4529a592b14de876271facf8e640deab449ea05c8af912c6297224972a2a",
+          "sha256:eefe302bde3c97b13707439cc54335040a9787b019ca1f47c65aa1a2b4994a56",
+          "sha256:fc4eab025d75c374ac880dfa6712a34a5622d61476319434a6611b0e292f320e"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080"
+        ],
+        "Healthcheck": {
+          "Test": [
+            "CMD",
+            "python",
+            "-c",
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"
+          ],
+          "Interval": 30000000000,
+          "Timeout": 5000000000,
+          "StartPeriod": 10000000000,
+          "Retries": 3
+        },
+        "Env": [
+          "PATH=/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "PYTHON_VERSION=3.14.11",
+          "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1"
+        ],
+        "User": "10001:10001",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        },
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 81551360,
+        "Digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+        "DiffID": "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+      },
+      {
+        "Size": 3985408,
+        "Digest": "sha256:0106d3b891e0cf24fec4bf632efbf60767fbb9b17e0335ddc3b8f066e4a8a95f",
+        "DiffID": "sha256:2843cbd8949ef67867cafd694bdd4f90f96652ffcbc2e020a6255bfee7b146d6"
+      },
+      {
+        "Size": 39342080,
+        "Digest": "sha256:a3b198952726727f2a9c0b4d26ea0e998f09278af440c1f94ae6c778cb8594a7",
+        "DiffID": "sha256:d3cee0c683357f9f95730aaca167d03dec44b2719c99070528c63e39e062d836"
+      },
+      {
+        "Size": 5120,
+        "Digest": "sha256:8641cd5e69a8dd3cc3022279e6cb03004c2e020a823a2838c0bfa2f4b17a1f38",
+        "DiffID": "sha256:774fafcea2aff9e15cbe41621d52c665bcbb89e3e82608a1c2cfd3730a115db7"
+      },
+      {
+        "Size": 1536,
+        "Digest": "sha256:477623bab2cd01c5af9e4c449c3d0effd5471058eea180a4954dd3ea9370a23f",
+        "DiffID": "sha256:83c24415001696adfb00edd1a853a363f2755f6096a761d87e68501b3bd19160"
+      },
+      {
+        "Size": 137014784,
+        "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+        "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+      },
+      {
+        "Size": 6144,
+        "Digest": "sha256:31a7403c7f4e57514481502bf9ef97b3569bd3b27c0802f58bb6b8dcd83310ce",
+        "DiffID": "sha256:7b5a47e372960c19634b57326c996187518bfcd2fb250ae814ff6f5d27296feb"
+      },
+      {
+        "Size": 33280,
+        "Digest": "sha256:0747a446607e2cb442e6ec491670815557ffaa4990e163d2004b1dda2d226390",
+        "DiffID": "sha256:064a583cad1e40b45e13e696c9ba2dec38b9fb9e0e2e25fd541dc1d9d51f4d45"
+      },
+      {
+        "Size": 3584,
+        "Digest": "sha256:9abc8f33530498557dc24dd73194a818563ffc519d2e638f73aa388974f2b801",
+        "DiffID": "sha256:9dcf4529a592b14de876271facf8e640deab449ea05c8af912c6297224972a2a"
+      },
+      {
+        "Size": 9216,
+        "Digest": "sha256:ee6792c591cd08d0f33a9da285fe67f6a796e5ef263afec9921ed884b76da57f",
+        "DiffID": "sha256:eefe302bde3c97b13707439cc54335040a9787b019ca1f47c65aa1a2b4994a56"
+      },
+      {
+        "Size": 52736,
+        "Digest": "sha256:1cb2753c00dbf3ea52a48bfa95440875925bc05b3877ea48d589c33babafee34",
+        "DiffID": "sha256:fc4eab025d75c374ac880dfa6712a34a5622d61476319434a6611b0e292f320e"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "Python",
+      "Class": "lang-pkgs",
+      "Type": "python-pkg",
+      "Packages": [
+        {
+          "Name": "PyYAML",
+          "Identifier": {
+            "PURL": "pkg:pypi/pyyaml@6.0.5",
+            "UID": "d95c9c8a0e602797"
+          },
+          "Version": "6.0.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pyyaml-6.0.5.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "Pygments",
+          "Identifier": {
+            "PURL": "pkg:pypi/pygments@2.21.0",
+            "UID": "50adecca4c26feed"
+          },
+          "Version": "2.21.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pygments-2.21.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "annotated-doc",
+          "Identifier": {
+            "PURL": "pkg:pypi/annotated-doc@0.0.7",
+            "UID": "e61ebb856098b449"
+          },
+          "Version": "0.0.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/annotated_doc-0.0.7.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "annotated-types",
+          "Identifier": {
+            "PURL": "pkg:pypi/annotated-types@0.8.0",
+            "UID": "72bd9f145d5b26a9"
+          },
+          "Version": "0.8.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "anthropic",
+          "Identifier": {
+            "PURL": "pkg:pypi/anthropic@2.23.0",
+            "UID": "f0b83b4eacbf8990"
+          },
+          "Version": "2.23.0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/anthropic-2.23.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "anyio",
+          "Identifier": {
+            "PURL": "pkg:pypi/anyio@4.16.0",
+            "UID": "b4733171efbfb964"
+          },
+          "Version": "4.16.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/anyio-4.16.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "autocommand",
+          "Identifier": {
+            "PURL": "pkg:pypi/autocommand@2.2.2",
+            "UID": "586d533169bad6a3"
+          },
+          "Version": "2.2.2",
+          "Licenses": [
+            "LGPL-3.0-only"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "backports.tarfile",
+          "Identifier": {
+            "PURL": "pkg:pypi/backports.tarfile@1.2.0",
+            "UID": "1e6bcb587e9ebfe3"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "certifi",
+          "Identifier": {
+            "PURL": "pkg:pypi/certifi@2026.11.20",
+            "UID": "c485705e7d648c1e"
+          },
+          "Version": "2026.11.20",
+          "Licenses": [
+            "MPL-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/certifi-2026.11.20.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "click",
+          "Identifier": {
+            "PURL": "pkg:pypi/click@8.5.1",
+            "UID": "a634ef1b03e1e7ad"
+          },
+          "Version": "8.5.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "coverage",
+          "Identifier": {
+            "PURL": "pkg:pypi/coverage@7.18.0",
+            "UID": "2d28ad17738634d6"
+          },
+          "Version": "7.18.0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/coverage-7.18.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "docstring_parser",
+          "Identifier": {
+            "PURL": "pkg:pypi/docstring-parser@0.18.0",
+            "UID": "929c8080966f70f4"
+          },
+          "Version": "0.18.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/docstring_parser-0.18.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "fastapi",
+          "Identifier": {
+            "PURL": "pkg:pypi/fastapi@0.168.3",
+            "UID": "90f5699fc166f1ac"
+          },
+          "Version": "0.168.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/fastapi-0.168.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "h11",
+          "Identifier": {
+            "PURL": "pkg:pypi/h11@0.16.0",
+            "UID": "4ade8d76e7187496"
+          },
+          "Version": "0.16.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/h11-0.16.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "httpcore",
+          "Identifier": {
+            "PURL": "pkg:pypi/httpcore@1.0.9",
+            "UID": "a97e292f37986957"
+          },
+          "Version": "1.0.9",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/httpcore-1.0.9.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "httpcore2",
+          "Identifier": {
+            "PURL": "pkg:pypi/httpcore2@2.18.1",
+            "UID": "3edfcfdf623568cc"
+          },
+          "Version": "2.18.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/httpcore2-2.18.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "httptools",
+          "Identifier": {
+            "PURL": "pkg:pypi/httptools@0.9.0",
+            "UID": "b7a894234154ed0a"
+          },
+          "Version": "0.9.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/httptools-0.9.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "httpx",
+          "Identifier": {
+            "PURL": "pkg:pypi/httpx@0.29.0",
+            "UID": "81baaf69698c88c0"
+          },
+          "Version": "0.29.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/httpx-0.29.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "httpx2",
+          "Identifier": {
+            "PURL": "pkg:pypi/httpx2@2.18.1",
+            "UID": "2285e60534dd3e84"
+          },
+          "Version": "2.18.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/httpx2-2.18.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "idna",
+          "Identifier": {
+            "PURL": "pkg:pypi/idna@3.22",
+            "UID": "abfb4fff229ff375"
+          },
+          "Version": "3.22",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/idna-3.22.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "importlib_metadata",
+          "Identifier": {
+            "PURL": "pkg:pypi/importlib-metadata@8.7.1",
+            "UID": "f0905156ce9f8caa"
+          },
+          "Version": "8.7.1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "iniconfig",
+          "Identifier": {
+            "PURL": "pkg:pypi/iniconfig@2.3.1",
+            "UID": "aa28d34af691ef03"
+          },
+          "Version": "2.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/iniconfig-2.3.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "jaraco.context",
+          "Identifier": {
+            "PURL": "pkg:pypi/jaraco.context@6.1.0",
+            "UID": "99c688c57a1808a4"
+          },
+          "Version": "6.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "jaraco.functools",
+          "Identifier": {
+            "PURL": "pkg:pypi/jaraco.functools@4.4.0",
+            "UID": "8385096b5c2febeb"
+          },
+          "Version": "4.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "jaraco.text",
+          "Identifier": {
+            "PURL": "pkg:pypi/jaraco.text@4.0.0",
+            "UID": "19851d3434b802ab"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "jiter",
+          "Identifier": {
+            "PURL": "pkg:pypi/jiter@0.21.0",
+            "UID": "a8dfc62e9a6db55d"
+          },
+          "Version": "0.21.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/jiter-0.21.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "more-itertools",
+          "Identifier": {
+            "PURL": "pkg:pypi/more-itertools@10.8.0",
+            "UID": "1d3fe932e0f589da"
+          },
+          "Version": "10.8.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "opentelemetry-api",
+          "Identifier": {
+            "PURL": "pkg:pypi/opentelemetry-api@1.46.2",
+            "UID": "e9af05b28afc1e90"
+          },
+          "Version": "1.46.2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "packaging",
+          "Identifier": {
+            "PURL": "pkg:pypi/packaging@26.3",
+            "UID": "ad7a45cb8313371d"
+          },
+          "Version": "26.3",
+          "Licenses": [
+            "Apache-2.0 OR BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/packaging-26.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "packaging",
+          "Identifier": {
+            "PURL": "pkg:pypi/packaging@26.4",
+            "UID": "6c3996fdf994a26c"
+          },
+          "Version": "26.4",
+          "Licenses": [
+            "Apache-2.0 OR BSD-2-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/packaging-26.4.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pip",
+          "Identifier": {
+            "PURL": "pkg:pypi/pip@26.3",
+            "UID": "5b5191fd02405d24"
+          },
+          "Version": "26.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:a3b198952726727f2a9c0b4d26ea0e998f09278af440c1f94ae6c778cb8594a7",
+            "DiffID": "sha256:d3cee0c683357f9f95730aaca167d03dec44b2719c99070528c63e39e062d836"
+          },
+          "FilePath": "usr/local/lib/python3.14/site-packages/pip-26.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pip",
+          "Identifier": {
+            "PURL": "pkg:pypi/pip@26.3.1",
+            "UID": "82ce481d86683e4f"
+          },
+          "Version": "26.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pip-26.3.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "platformdirs",
+          "Identifier": {
+            "PURL": "pkg:pypi/platformdirs@4.4.0",
+            "UID": "5eb486b666a942a1"
+          },
+          "Version": "4.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pluggy",
+          "Identifier": {
+            "PURL": "pkg:pypi/pluggy@1.7.0",
+            "UID": "abc61a22d695c7ff"
+          },
+          "Version": "1.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pluggy-1.7.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pydantic",
+          "Identifier": {
+            "PURL": "pkg:pypi/pydantic@2.14.4",
+            "UID": "a3698280774c173d"
+          },
+          "Version": "2.14.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pydantic_core",
+          "Identifier": {
+            "PURL": "pkg:pypi/pydantic-core@2.50.5",
+            "UID": "84cfc2659d6b224d"
+          },
+          "Version": "2.50.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pydantic_core-2.50.5.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pytest",
+          "Identifier": {
+            "PURL": "pkg:pypi/pytest@9.2.0",
+            "UID": "b437b3206c3804ca"
+          },
+          "Version": "9.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pytest-9.2.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "pytest-cov",
+          "Identifier": {
+            "PURL": "pkg:pypi/pytest-cov@6.3.0",
+            "UID": "33129078f1599494"
+          },
+          "Version": "6.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/pytest_cov-6.3.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "python-dotenv",
+          "Identifier": {
+            "PURL": "pkg:pypi/python-dotenv@1.2.4",
+            "UID": "3eaf58adbd0ce0b8"
+          },
+          "Version": "1.2.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/python_dotenv-1.2.4.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "ruff",
+          "Identifier": {
+            "PURL": "pkg:pypi/ruff@0.17.8",
+            "UID": "54351c2630f22bdc"
+          },
+          "Version": "0.17.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/ruff-0.17.8.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "setuptools",
+          "Identifier": {
+            "PURL": "pkg:pypi/setuptools@84.2.1",
+            "UID": "ddac7fd73f162ce0"
+          },
+          "Version": "84.2.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools-84.2.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "sniffio",
+          "Identifier": {
+            "PURL": "pkg:pypi/sniffio@1.3.1",
+            "UID": "f6020423fceb6a58"
+          },
+          "Version": "1.3.1",
+          "Licenses": [
+            "MIT",
+            "Apache-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/sniffio-1.3.1.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "starlette",
+          "Identifier": {
+            "PURL": "pkg:pypi/starlette@1.11.2",
+            "UID": "3ea91140545e3ec8"
+          },
+          "Version": "1.11.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/starlette-1.11.2.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "tomli",
+          "Identifier": {
+            "PURL": "pkg:pypi/tomli@2.4.0",
+            "UID": "32fdb6302c6344b3"
+          },
+          "Version": "2.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "truststore",
+          "Identifier": {
+            "PURL": "pkg:pypi/truststore@0.10.5",
+            "UID": "900bfec877f2b1f7"
+          },
+          "Version": "0.10.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/truststore-0.10.5.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "typing-inspection",
+          "Identifier": {
+            "PURL": "pkg:pypi/typing-inspection@0.4.5",
+            "UID": "a91ff8f5c99fb9bb"
+          },
+          "Version": "0.4.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "typing_extensions",
+          "Identifier": {
+            "PURL": "pkg:pypi/typing-extensions@4.16.0",
+            "UID": "3d6a3347527228fa"
+          },
+          "Version": "4.16.0",
+          "Licenses": [
+            "PSF-2.0"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "uvicorn",
+          "Identifier": {
+            "PURL": "pkg:pypi/uvicorn@0.58.0",
+            "UID": "c2dd210e04b7d4e4"
+          },
+          "Version": "0.58.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/uvicorn-0.58.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "uvloop",
+          "Identifier": {
+            "PURL": "pkg:pypi/uvloop@0.24.0",
+            "UID": "ad7b59d8a0dbbf84"
+          },
+          "Version": "0.24.0",
+          "Licenses": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/uvloop-0.24.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "watchfiles",
+          "Identifier": {
+            "PURL": "pkg:pypi/watchfiles@1.3.0",
+            "UID": "c3046d496823256c"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/watchfiles-1.3.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "websockets",
+          "Identifier": {
+            "PURL": "pkg:pypi/websockets@17.4",
+            "UID": "a34205acb0aec79e"
+          },
+          "Version": "17.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/websockets-17.4.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "wheel",
+          "Identifier": {
+            "PURL": "pkg:pypi/wheel@0.46.3",
+            "UID": "b58aaf757af6df38"
+          },
+          "Version": "0.46.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        },
+        {
+          "Name": "zipp",
+          "Identifier": {
+            "PURL": "pkg:pypi/zipp@3.23.0",
+            "UID": "3471b8fd139b05f6"
+          },
+          "Version": "3.23.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:74f3550712928f08b7c2583344a9c3d37df06886817d85c413bd97c41a4a2fc7",
+            "DiffID": "sha256:f15ebca797c6a90bc7bdafed11eeb2f212248c3822cd77366b029e7e8357df80"
+          },
+          "FilePath": "opt/venv/lib/python3.14/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/METADATA",
+          "AnalyzedBy": "python-pkg"
+        }
+      ]
+    }
+  ]
+}

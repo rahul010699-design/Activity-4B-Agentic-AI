@@ -1,0 +1,8 @@
+
+project_id       = "activity-4a-secure-ml-ci-cd"
+region           = "asia-south1"
+repository_name  = "activity-4b-agent"
+service_name     = "activity-4b-agent"
+image_name       = "agent"
+image_tag        = "latest"
+anthropic_model  = "claude-sonnet-4-5"
