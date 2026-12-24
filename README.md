@@ -1,4 +1,4 @@
-
+﻿
 
 \# Activity 4B - Secure Agentic AI Application
 
@@ -220,7 +220,7 @@ Build:
 
 ```cmd
 
-docker build -t activity-4b-agent:1.4 .
+docker build --pull -t activity-4b-agent:1.6 .
 
 ```
 
@@ -232,7 +232,7 @@ Run:
 
 ```cmd
 
-docker run -d --name activity-4b-container-14 -p 8082:8080 activity-4b-agent:1.4
+docker run -d --name activity-4b-container-16 -p 8080:8080 activity-4b-agent:1.6
 
 ```
 
@@ -290,11 +290,11 @@ Latest recorded results:
 
 \- Trivy Python dependency scan: 0 HIGH/CRITICAL findings.
 
-\- Trivy Debian OS scan: 51 HIGH and 0 CRITICAL findings.
+\- Trivy image 1.6: 0 HIGH and 0 CRITICAL findings.
 
 
 
-The Debian OS findings remain unresolved. The Trivy container security gate is blocked. Findings have not been suppressed.
+Image 1.6 uses the Alpine base image. The Trivy scan passed with zero HIGH and CRITICAL findings. Historical Debian scan reports are retained in security-reports/.
 
 
 
@@ -434,7 +434,9 @@ Reports are maintained in `security-reports/`:
 
 \- `gitleaks-report.json`
 
-\- `trivy-1.4.json`
+\- `trivy-1.4.json` - Historical image 1.4 scan.
+- `trivy-1.5.json` - Historical image 1.5 scan.
+- `trivy-1.6.json` - Current image 1.6 scan.
 
 \- `trivy-python-1.4.json`
 

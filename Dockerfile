@@ -1,7 +1,6 @@
 
 # Stage 1: Build dependencies
-FROM python:3.14-slim AS builder
-
+FROM python:3.14.11-alpine AS builder
 WORKDIR /build
 
 ENV VIRTUAL_ENV=/opt/venv
@@ -18,8 +17,9 @@ RUN pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.2.1 && \
 
 
 # Stage 2: Production runtime
-FROM python:3.14-slim AS runtime
-
+FROM python:3.14.11-alpine AS runtime
+# Upgrade globally installed setuptools
+RUN python -m pip install --no-cache-dir --upgrade setuptools==84.2.1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV PATH="/opt/venv/bin:$PATH"
@@ -28,12 +28,8 @@ WORKDIR /app
 
 # Copy installed dependencies from builder
 COPY --from=builder /opt/venv /opt/venv
-
-# Apply available security updates
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    rm -rf /var/lib/apt/lists/*
-
+# Apply available Alpine security updates
+RUN apk upgrade --no-cache
 # Copy application source
 COPY app/ ./app/
 COPY docs/ ./docs/
@@ -43,8 +39,8 @@ RUN rm -f /usr/local/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json \
     /opt/venv/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json
 
 # Create an unprivileged user with a fixed numeric UID/GID
-RUN groupadd --system --gid 10001 appgroup && \
-    useradd --system --uid 10001 --gid 10001 --create-home appuser && \
+RUN addgroup -S -g 10001 appgroup && \
+    adduser -S -D -H -u 10001 -G appgroup appuser && \
     chown -R appuser:appgroup /app
 
 USER 10001:10001

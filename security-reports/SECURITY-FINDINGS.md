@@ -1,101 +1,86 @@
+﻿# Activity 4B - Docker Security Scan Findings
 
+**Last reviewed:** 24 December 2026
 
-# Activity 4B - Docker Security Scan Findings
-
-
-
-**Last reviewed:** 22 December 2026
-
-
-
-**Image:** `activity-4b-agent:1.4`
-
-
+**Current image:** `activity-4b-agent:1.6`
 
 **Scanner:** Trivy 0.77.0
 
+## 1. Current Image Security Scan - 1.6
 
+**Base image:** `python:3.14.11-alpine`
 
-## 1. Python Dependency Scan
-
-
-
-Report: `trivy-python-1.4.json`
-
-
+**Report:** `trivy-1.6.json`
 
 - HIGH vulnerabilities: 0
-
 - CRITICAL vulnerabilities: 0
 
-- Total vulnerabilities: 0
-
-
+The scan found no HIGH or CRITICAL vulnerabilities in the Alpine OS packages or Python dependencies.
 
 **Result: PASS**
 
+Note: This result applies to the HIGH and CRITICAL severity levels configured for the scan. It does not claim that the image has zero vulnerabilities at every severity level.
 
+## 2. Previous Image Security Findings
 
-## 2. Debian OS Package Scan
+### Image 1.5 - Debian
 
+**Report:** `trivy-1.5.json`
 
+- HIGH vulnerabilities: 53
+- CRITICAL vulnerabilities: 0
+- Findings were associated with Debian OS packages.
+- Python dependencies had no HIGH or CRITICAL findings.
 
-Report: `trivy-1.4.json`
+**Result: BLOCKED**
 
+### Image 1.4 - Debian
 
+**Report:** `trivy-1.4.json`
 
 - HIGH vulnerabilities: 51
-
 - CRITICAL vulnerabilities: 0
 
-- Fixed versions reported by Trivy: None
+**Python dependency report:** `trivy-python-1.4.json`
 
+- HIGH vulnerabilities: 0
+- CRITICAL vulnerabilities: 0
 
+**Result: BLOCKED**
 
-**Result: BLOCKED** - unresolved upstream Debian OS package findings.
+## 3. Remediation
 
+The following changes were made for image 1.6:
 
+- Switched the base image to `python:3.14.11-alpine`.
+- Applied available Alpine package updates using `apk upgrade --no-cache`.
+- Upgraded setuptools to version `84.2.1`.
+- Retained the multi-stage Docker build.
+- Retained the non-root runtime user with UID/GID `10001:10001`.
+- Rebuilt the image and performed a fresh Trivy scan.
+- Verified that the HIGH and CRITICAL findings were zero.
+- Did not suppress or ignore vulnerabilities to obtain a passing result.
 
-## 3. Remediation and Risk Handling
+## 4. Runtime Validation
 
+The image was also checked for:
 
-
-- Built the multi-stage Docker image `activity-4b-agent:1.4`.
-
-- Configured the runtime to use non-root UID/GID `10001:10001`.
-
-- Verified the container health endpoint.
-
-- Verified setuptools version 84.2.1.
-
-- Removed embedded pip SBOM files containing stale package metadata.
-
-- Scanned Python dependencies separately and confirmed zero HIGH/CRITICAL findings.
-
-- Checked Debian package updates; no applicable upgrades were available during the investigation.
-
-- Did not suppress or ignore unresolved OS vulnerabilities.
-
-
-
-## 4. Follow-up
-
-
-
-Rebuild and rescan when applicable Debian security fixes become available. Review all HIGH findings before production release.
-
-
-
-The Docker image security gate remains blocked until the unresolved findings are addressed or appropriately assessed.
-
-
+- Successful Python runtime imports.
+- Successful FastAPI application import.
+- Successful `/health` endpoint response.
+- Non-root container execution.
 
 ## 5. Evidence
 
+Current scan:
+- `trivy-1.6.json`
 
-
+Historical scans:
+- `trivy-1.5.json`
 - `trivy-1.4.json`
-
 - `trivy-python-1.4.json`
 
-- `SECURITY-FINDINGS.md`
+Other security evidence:
+- `bandit-report.txt`
+- `pip-audit-report.json`
+- `gitleaks-report.json`
