@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import logging
 import os
 import time
@@ -17,6 +17,17 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("agent-api")
 
 app = FastAPI(title="Secure Agentic AI API", version="1.0.0")
+@app.middleware("http")
+async def prevent_response_caching(request: Request, call_next):
+    response = await call_next(request)
+
+    response.headers["Cache-Control"] = (
+        "no-store, no-cache, must-revalidate, private"
+    )
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    return response
 MAX_INPUT_CHARS = 2000
 RATE_LIMIT_REQUESTS = 10
 RATE_LIMIT_WINDOW_SECONDS = 60
@@ -66,7 +77,7 @@ async def chat(payload: ChatRequest, request: Request):
         logger.error("agent_configuration_error")
         raise HTTPException(status_code=503, detail="Agent is not configured.") from exc
     except Exception as exc:
-        logger.exception("agent_request_failed type=%s", type(exc).__name__)
+        logger.error("agent_request_failed type=%s", type(exc).__name__)
         raise HTTPException(status_code=502, detail="Agent request failed.") from exc
 
     latency_ms = int((time.perf_counter() - started) * 1000)

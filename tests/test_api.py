@@ -35,3 +35,21 @@ def test_rate_limit(monkeypatch):
     assert client.post("/chat", json={"message": "hello"}).status_code == 200
     assert client.post("/chat", json={"message": "again"}).status_code == 429
     main._client_hits.clear()
+def test_exception_details_are_not_logged(monkeypatch, caplog):
+    secret = "TEST_SECRET_DO_NOT_LOG"
+
+    def failing_agent(message):
+        raise ValueError(secret)
+
+    monkeypatch.setattr(main, "run_agent", failing_agent)
+    main._client_hits.clear()
+
+    with caplog.at_level("ERROR", logger="agent-api"):
+        response = client.post(
+            "/chat",
+            json={"message": "trigger logging test"},
+        )
+
+    assert response.status_code == 502
+    assert "agent_request_failed type=ValueError" in caplog.text
+    assert secret not in caplog.text

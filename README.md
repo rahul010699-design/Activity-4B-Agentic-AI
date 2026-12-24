@@ -1,6 +1,6 @@
-﻿
 
-\# Activity 4B - Secure Agentic AI Application
+
+# Activity 4B - Secure Agentic AI Application
 
 
 
@@ -12,21 +12,21 @@ A security-focused Agentic AI application built using FastAPI and Anthropic tool
 
 
 
-\- FastAPI REST API
+- FastAPI REST API
 
-\- Anthropic Messages API and tool-use agent
+- Anthropic Messages API and tool-use agent
 
-\- Safe AST-based calculator
+- Safe AST-based calculator
 
-\- Local-document lookup
+- Local-document lookup
 
-\- Pytest with mocked model calls
+- Pytest with mocked model calls
 
-\- Multi-stage Docker build with non-root runtime
+- Multi-stage Docker build with non-root runtime
 
-\- Terraform infrastructure configuration
+- Terraform infrastructure configuration
 
-\- GitHub Actions CI pipeline
+- GitHub Actions CI pipeline
 
 
 
@@ -34,21 +34,21 @@ A security-focused Agentic AI application built using FastAPI and Anthropic tool
 
 
 
-\- `app/` - Application source code
+- `app/` - Application source code
 
-\- `tests/` - Automated tests
+- `tests/` - Automated tests
 
-\- `docs/` - Local knowledge documents
+- `docs/` - Local knowledge documents
 
-\- `security-reports/` - Security scan evidence
+- `security-reports/` - Security scan evidence
 
-\- `terraform/` - Infrastructure configuration
+- `terraform/` - Infrastructure configuration
 
-\- `.github/workflows/` - CI pipeline
+- `.github/workflows/` - CI pipeline
 
-\- `Dockerfile` - Container configuration
+- `Dockerfile` - Container configuration
 
-\- `requirements.txt` - Python dependencies
+- `requirements.txt` - Python dependencies
 
 
 
@@ -144,21 +144,21 @@ curl -X POST http://127.0.0.1:8000/chat -H "Content-Type: application/json" -d "
 
 
 
-\- Maximum input length: 2,000 characters.
+- Maximum input length: 2,000 characters.
 
-\- Anthropic client timeout: 20 seconds.
+- Anthropic client timeout: 20 seconds.
 
-\- API request timeout: 25 seconds.
+- API request timeout: 25 seconds.
 
-\- Maximum agent tool-use rounds: 4.
+- Maximum agent tool-use rounds: 4.
 
-\- Rate limit: 10 requests per 60 seconds per client.
+- Rate limit: 10 requests per 60 seconds per client.
 
-\- Safe AST-based calculator.
+- Safe AST-based calculator.
 
-\- Restricted tool execution.
+- Restricted tool execution.
 
-\- Logs record latency, token usage and tool-call counts without full user messages or credentials.
+- Logs record latency, token usage and tool-call counts without full user messages or credentials.
 
 
 
@@ -186,15 +186,15 @@ Latest locally verified results:
 
 
 
-\- 25 tests passed.
+- 26 tests passed.
 
-\- Total coverage: 88%.
+- Total coverage: 93%.
 
-\- Agent-specific tests: 16 passed.
+- Agent-specific tests: 16 passed.
 
-\- Prompt-injection test cases included.
+- Prompt-injection test cases included.
 
-\- Model calls mocked during testing.
+- Model calls mocked during testing.
 
 
 
@@ -220,7 +220,7 @@ Build:
 
 ```cmd
 
-docker build --pull -t activity-4b-agent:1.6 .
+docker build --pull -t activity-4b-agent:1.8 .
 
 ```
 
@@ -232,7 +232,7 @@ Run:
 
 ```cmd
 
-docker run -d --name activity-4b-container-16 -p 8080:8080 activity-4b-agent:1.6
+docker run -d --name activity-4b-agent-demo -p 8085:8080 activity-4b-agent:1.8
 
 ```
 
@@ -244,7 +244,7 @@ Health check:
 
 ```cmd
 
-curl http://127.0.0.1:8082/health
+curl http://127.0.0.1:8085/health
 
 ```
 
@@ -262,17 +262,17 @@ Tools used:
 
 
 
-\- Ruff - Code linting
+- Ruff - Code linting
 
-\- Bandit - Python security analysis
+- Bandit - Python security analysis
 
-\- pip-audit - Dependency vulnerability scanning
+- pip-audit - Dependency vulnerability scanning
 
-\- Gitleaks - Secret detection
+- Gitleaks - Secret detection
 
-\- Hadolint - Dockerfile linting
+- Hadolint - Dockerfile linting
 
-\- Trivy - Container vulnerability scanning
+- Trivy - Container vulnerability scanning
 
 
 
@@ -280,21 +280,22 @@ Latest recorded results:
 
 
 
-\- Bandit: No findings at configured severity.
+- Bandit: No findings at configured severity.
 
-\- pip-audit: No known dependency vulnerabilities.
+- pip-audit: No known dependency vulnerabilities.
 
-\- Gitleaks: No detected secrets.
+- Gitleaks: No detected secrets.
 
-\- Hadolint: Passed.
+- Hadolint: Passed.
 
-\- Trivy Python dependency scan: 0 HIGH/CRITICAL findings.
+- Trivy Python dependency scan: 0 HIGH/CRITICAL findings.
 
-\- Trivy image 1.6: 0 HIGH and 0 CRITICAL findings.
+- Trivy image 1.8: 0 HIGH and 0 CRITICAL findings.
+- OWASP ZAP baseline image 1.8: 67 passive checks passed, 0 failures, and 1 documented warning category.
 
 
 
-Image 1.6 uses the Alpine base image. The Trivy scan passed with zero HIGH and CRITICAL findings. Historical Debian scan reports are retained in security-reports/.
+Image 1.8 uses the Alpine base image. The configured Trivy scan found zero HIGH and CRITICAL vulnerabilities. The OWASP ZAP baseline scan recorded zero failures and one documented Non-Storable Content warning category. Historical scan reports are retained in security-reports/.
 
 
 
@@ -314,15 +315,15 @@ Configured resources:
 
 
 
-\- Artifact Registry repository.
+- Artifact Registry repository.
 
-\- Secret Manager secret.
+- Secret Manager secret.
 
-\- Dedicated runtime service account.
+- Dedicated runtime service account.
 
-\- Least-privilege secret access IAM binding.
+- Least-privilege secret access IAM binding.
 
-\- Cloud Run service with resource limits and maximum instance count.
+- Cloud Run service with resource limits and maximum instance count.
 
 
 
@@ -360,29 +361,29 @@ Configured checks:
 
 
 
-\- Ruff
+- Ruff
 
-\- Pytest with 85% coverage threshold
+- Pytest with 85% coverage threshold
 
-\- Bandit
+- Bandit
 
-\- pip-audit
+- pip-audit
 
-\- Gitleaks
+- Gitleaks
 
-\- Hadolint
+- Hadolint
 
-\- Terraform formatting and validation
+- Terraform formatting and validation
 
-\- Docker build
+- Docker build
 
-\- Trivy HIGH/CRITICAL vulnerability gate
+- Trivy HIGH/CRITICAL vulnerability gate
 
-\- Test and security report artifacts
+- Test and security report artifacts
 
 
 
-The workflow has been created and locally checked for YAML structure. A successful GitHub Actions run is not yet confirmed.
+GitHub Actions run #4 completed successfully. The latest local application and security-report changes still need to be committed and pushed for a new CI run.
 
 
 
@@ -402,17 +403,17 @@ Pending cloud tasks:
 
 
 
-\- Artifact Registry provisioning.
+- Artifact Registry provisioning.
 
-\- Secret Manager runtime integration.
+- Secret Manager runtime integration.
 
-\- Cloud Run deployment.
+- Cloud Run deployment.
 
-\- Live cloud smoke tests.
+- Live cloud smoke tests.
 
-\- Monitoring dashboard.
+- Monitoring dashboard.
 
-\- Cloud Billing budget alert.
+- Cloud Billing budget alert.
 
 
 
@@ -428,19 +429,22 @@ Reports are maintained in `security-reports/`:
 
 
 
-\- `bandit-report.txt`
+- `bandit-report.txt`
 
-\- `pip-audit-report.json`
+- `pip-audit-report.json`
 
-\- `gitleaks-report.json`
+- `gitleaks-report.json`
 
-\- `trivy-1.4.json` - Historical image 1.4 scan.
+- `trivy-1.4.json` - Historical image 1.4 scan.
 - `trivy-1.5.json` - Historical image 1.5 scan.
-- `trivy-1.6.json` - Current image 1.6 scan.
+- 	rivy-1.8.json - Current image 1.8 scan.
+- zap-baseline-1.8.json - OWASP ZAP JSON report.
+- zap-baseline-1.8.html - OWASP ZAP HTML report.
+- 	rivy-1.6.json - Historical image 1.6 scan.
 
-\- `trivy-python-1.4.json`
+- `trivy-python-1.4.json`
 
-\- `SECURITY-FINDINGS.md`
+- `SECURITY-FINDINGS.md`
 
 
 
@@ -456,4 +460,4 @@ The application, automated tests, Docker build, security analysis and Terraform 
 
 
 
-GitHub Actions execution, cloud provisioning, deployment verification, monitoring and final submission evidence remain pending.
+The previous GitHub Actions run succeeded. Verification of the latest revision, cloud provisioning, deployment, monitoring and final submission evidence remain pending.
