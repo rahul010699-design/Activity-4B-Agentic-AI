@@ -8,7 +8,7 @@ A security-focused Agentic AI application built using FastAPI and Anthropic tool
 
 
 
-\## 1. Architecture
+## 1. Architecture
 
 
 
@@ -30,7 +30,7 @@ A security-focused Agentic AI application built using FastAPI and Anthropic tool
 
 
 
-\## 2. Project Structure
+## 2. Project Structure
 
 
 
@@ -52,7 +52,7 @@ A security-focused Agentic AI application built using FastAPI and Anthropic tool
 
 
 
-\## 3. Local Setup (Windows CMD)
+## 3. Local Setup (Windows CMD)
 
 
 
@@ -100,7 +100,7 @@ Add your own Anthropic API key to `.env`. Never commit credentials.
 
 
 
-\## 4. Run Application
+## 4. Run Application
 
 
 
@@ -140,7 +140,7 @@ curl -X POST http://127.0.0.1:8000/chat -H "Content-Type: application/json" -d "
 
 
 
-\## 5. Security Guardrails
+## 5. Security Guardrails
 
 
 
@@ -166,7 +166,7 @@ The rate limiter is process-local. Production multi-instance deployment requires
 
 
 
-\## 6. Automated Testing
+## 6. Automated Testing
 
 
 
@@ -210,7 +210,7 @@ python -m ruff check app tests
 
 
 
-\## 7. Docker
+## 7. Docker
 
 
 
@@ -254,7 +254,7 @@ The image uses a multi-stage build and non-root runtime UID/GID `10001:10001`.
 
 
 
-\## 8. Security Validation
+## 8. Security Validation
 
 
 
@@ -303,7 +303,7 @@ See `security-reports/SECURITY-FINDINGS.md`.
 
 
 
-\## 9. Terraform Infrastructure
+## 9. Terraform Infrastructure
 
 
 
@@ -349,7 +349,7 @@ Terraform formatting and validation have passed locally.
 
 
 
-\## 10. GitHub Actions CI Pipeline
+## 10. GitHub Actions CI Pipeline
 
 
 
@@ -387,7 +387,7 @@ GitHub Actions run #4 completed successfully. The latest local application and s
 
 
 
-\## 11. Cloud Deployment Status
+## 11. Cloud Deployment Status
 
 
 
@@ -421,7 +421,7 @@ No successful cloud deployment is claimed.
 
 
 
-\## 12. Security Evidence
+## 12. Security Evidence
 
 
 
@@ -437,10 +437,10 @@ Reports are maintained in `security-reports/`:
 
 - `trivy-1.4.json` - Historical image 1.4 scan.
 - `trivy-1.5.json` - Historical image 1.5 scan.
-- 	rivy-1.8.json - Current image 1.8 scan.
-- zap-baseline-1.8.json - OWASP ZAP JSON report.
-- zap-baseline-1.8.html - OWASP ZAP HTML report.
-- 	rivy-1.6.json - Historical image 1.6 scan.
+- `trivy-1.8.json` - Current image 1.8 scan.
+- `zap-baseline-1.8.json` - OWASP ZAP JSON report.
+- `zap-baseline-1.8.html` - OWASP ZAP HTML report.
+- `trivy-1.6.json` - Historical image 1.6 scan.
 
 - `trivy-python-1.4.json`
 
@@ -452,7 +452,7 @@ Review unresolved HIGH vulnerabilities before production release.
 
 
 
-\## 13. Project Status
+## 13. Project Status
 
 
 
