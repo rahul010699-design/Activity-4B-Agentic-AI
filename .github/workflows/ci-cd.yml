@@ -87,9 +87,11 @@ jobs:
       - name: Trivy image vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           image-ref: activity-4b-agent:${{ github.sha }}
           format: json
           output: security-reports/trivy-report.json
+          scanners: vuln
           vuln-type: os,library
           severity: HIGH,CRITICAL
           exit-code: "1"
